@@ -1,6 +1,12 @@
 <x-layouts.app title="Loans">
 
-    <h1>Loans</h1>
+     <div class="flex flex-col gap-5">
+        <div>
+            <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Loans</h1>
+            <p class="mt-2 text-sm text-stone-600 dark:text-stone-400">
+                {{ number_format($loans->total()) }} {{ Str::plural('loan', $loans->total()) }}
+            </p>
+        </div>
 
     <form method="GET" action="{{ route('loans.index') }}">
 
