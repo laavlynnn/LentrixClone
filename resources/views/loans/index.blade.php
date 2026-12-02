@@ -1,83 +1,109 @@
+
 <x-layouts.app title="Loans">
 
-     <div class="flex flex-col gap-5">
+    <div class="flex flex-col gap-5">
+
         <div>
-            <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Loans</h1>
+            <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+                Loans
+            </h1>
+
             <p class="mt-2 text-sm text-stone-600 dark:text-stone-400">
-                {{ number_format($loans->total()) }} {{ Str::plural('loan', $loans->total()) }}
+                {{ number_format($loans->total()) }}
+                {{ Str::plural('loan', $loans->total()) }}
             </p>
         </div>
 
-    <form method="GET" action="{{ route('loans.index') }}">
+        <!-- Filter Form -->
+        <form method="GET" action="{{ route('loans.index') }}" class="flex items-center gap-3">
 
-        <label for="type">Filter Type:</label>
+            <label for="type">Filter Type:</label>
 
-        <select name="type" id="type">
-            <option value="">All Types</option>
-            <option value="daily" @selected($selectedType === 'daily')>Daily</option>
-            <option value="weekly" @selected($selectedType === 'weekly')>Weekly</option>
-            <option value="monthly" @selected($selectedType === 'monthly')>Monthly</option>
-        </select>
+            <select name="type" id="type"
+                class="rounded-lg border border-stone-300 px-3 py-2 dark:bg-stone-800 dark:border-stone-600">
 
-        <button type="submit">Filter</button>
+                <option value="">All Types</option>
+                <option value="daily" @selected($selectedType === 'daily')>Daily</option>
+                <option value="weekly" @selected($selectedType === 'weekly')>Weekly</option>
+                <option value="monthly" @selected($selectedType === 'monthly')>Monthly</option>
 
-        <!-- <a href="{{ route('loans.index') }}">Clear</a> -->
+            </select>
 
-    </form>
+            <button type="submit"
+                class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
+                Filter
+            </button>
 
-    <br>
+        </form>
 
-    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <!-- Loans Table -->
+        <div class="overflow-x-auto rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
 
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Debtor</th>
-                <th>Type</th>
-                <th>Terms</th>
-                <th>Principal</th>
-                <th>Balance</th>
-                <th>#</th>
-            </tr>
-        </thead>
+            <table border="1" cellpadding="8" cellspacing="0" width="100%">
 
-        <tbody>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Debtor</th>
+                        <th>Type</th>
+                        <th>Terms</th>
+                        <th>Principal</th>
+                        <th>Balance</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
 
-            @forelse ($loans as $loan)
+                <tbody>
 
-                <tr>
-                    <td>{{ $loan->id }}</td>
+                    @forelse ($loans as $loan)
 
-                    <td>
-                        {{ $loan->debtor?->fname }}
-                        {{ $loan->debtor?->lname }}
-                    </td>
+                        <tr>
+                            <td>{{ $loan->id }}</td>
 
-                    <td>{{ ucfirst($loan->type) }}</td>
+                            <td>
+                                {{ $loan->debtor?->fname }}
+                                {{ $loan->debtor?->lname }}
+                            </td>
 
-                    <td>{{ $loan->terms }}</td>
+                            <td>{{ ucfirst($loan->type) }}</td>
 
-                    <td>{{ number_format((float) $loan->principal, 2) }}</td>
+                            <td>{{ $loan->terms }}</td>
 
-                    <td>{{ number_format((float) $loan->balance, 2) }}</td>
+                            <td>
+                                {{ number_format((float) $loan->principal, 2) }}
+                            </td>
 
-                    <td>{{ $loans->firstItem() + $loop->index }}</td>
-                </tr>
+                            <td>
+                                {{ number_format((float) $loan->balance, 2) }}
+                            </td>
 
-            @empty
+                            <td>
+                                <a href="{{ route('loans.show', $loan) }}"
+                                    class="text-blue-500 hover:text-blue-700">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
 
-                <tr>
-                    <td colspan="7">No loans found.</td>
-                </tr>
+                    @empty
 
-            @endforelse
+                        <tr>
+                            <td colspan="7">No loans found.</td>
+                        </tr>
 
-        </tbody>
+                    @endforelse
 
-    </table>
+                </tbody>
 
-    <br>
+            </table>
 
-    {{ $loans->links('pagination::simple-tailwind') }}
+        </div>
+
+        <!-- Pagination -->
+        <div>
+            {{ $loans->withQueryString()->links() }}
+        </div>
+
+    </div>
 
 </x-layouts.app>

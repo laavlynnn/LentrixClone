@@ -29,4 +29,14 @@ class LoanController extends Controller
             'selectedType' => $validated['type'] ?? '',
         ]);
     }
+
+    public function show(Loan $loan): View
+    {
+        $loan->load([
+            'debtor',
+            'paymentSchedules' => fn ($query) => $query->orderBy('date')->orderBy('id'),
+        ]);
+
+        return view('loans.show', ['loan' => $loan]);
+    }
 }
