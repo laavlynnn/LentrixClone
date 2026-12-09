@@ -11,8 +11,9 @@
     <!-- <h2>Lentrix</h2> -->
 
     <nav>
-        <a href="{{ route('loans.index') }}">Loans</a> |
-        <a href="{{ route('debtors.index') }}">Debtors</a>
+    <a href="{{ route('loans.index') }}">Loans</a> |
+    <a href="{{ route('debtors.index') }}">Debtors</a> |
+    <a href="{{ route('daily-collection.index') }}">Daily Collection</a>
     </nav>
 
     <hr>
